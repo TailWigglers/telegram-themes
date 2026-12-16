@@ -58,6 +58,7 @@ VARIANTS = {
         'dialogsUnreadFg': '#000000',
     }),
     'green':   dict(hue=148, light=0.08),
+    'teal':    dict(hue=192, light=0.08),
     'blue':    dict(hue=255, light=0.10),
     'purple':  dict(hue=305, light=0.08),
 }
