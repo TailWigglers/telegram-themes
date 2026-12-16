@@ -163,9 +163,16 @@ def build_variant(name, spec, lines, base_hue):
         vals[key] = val
     os.makedirs(DESKTOP_OUT, exist_ok=True)
     path = os.path.join(DESKTOP_OUT, f'{PREFIX}{name}.tdesktop-theme')
+    with open(WALLPAPER, 'rb') as f:
+        wallpaper = f.read()
     with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as z:
-        z.write(WALLPAPER, 'background.jpg')
-        z.writestr('colors.tdesktop-theme', ''.join(out))
+        # fixed timestamps: the file only changes when its contents do
+        for arcname, data in (('background.jpg', wallpaper),
+                              ('colors.tdesktop-theme', ''.join(out).encode('utf-8'))):
+            info = zipfile.ZipInfo(arcname, date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, data)
     return vals
 
 # ---------------------------------------------------------------- Android
