@@ -49,19 +49,23 @@ ANDROID_BUBBLE_TOP, ANDROID_BUBBLE_MID, ANDROID_BUBBLE_BOTTOM = 0.19, 0.27, 0.37
 # light: pushes bright accents (text, icons, buttons) lighter; hues like
 #        yellow/blue look dull at red's lightness.
 # fixed: per-variant absolute overrides, applied after rotation.
+# bright hues: black text on filled accent surfaces (buttons, unread badges)
+DARK_TEXT = {'activeButtonFg': '#000000', 'activeButtonFgOver': '#000000', 'dialogsUnreadFg': '#000000'}
+
 VARIANTS = {
     'red':     dict(hue=None),
     'orange':  dict(hue=52,  light=0.06),
     'gold':    dict(hue=78,  light=0.10),
-    'yellow':  dict(hue=95,  light=0.16, fixed={
-        # yellow is bright: use black text on filled yellow surfaces
-        'activeButtonFg': '#000000', 'activeButtonFgOver': '#000000',
-        'dialogsUnreadFg': '#000000',
-    }),
+    'yellow':  dict(hue=95,  light=0.16, fixed=DARK_TEXT),
+    'lime':    dict(hue=125, light=0.12, fixed=DARK_TEXT),
     'green':   dict(hue=148, light=0.08),
     'teal':    dict(hue=192, light=0.08),
+    'cyan':    dict(hue=222, light=0.10),
     'blue':    dict(hue=255, light=0.10),
+    'indigo':  dict(hue=280, light=0.08),
     'purple':  dict(hue=305, light=0.08),
+    'magenta': dict(hue=335, light=0.06),
+    'pink':    dict(hue=355, light=0.08),
 }
 
 # never rotated: meaning-carrying colors and the varied avatar/name palette
