@@ -52,6 +52,7 @@ ANDROID_BUBBLE_TOP, ANDROID_BUBBLE_MID, ANDROID_BUBBLE_BOTTOM = 0.19, 0.27, 0.37
 VARIANTS = {
     'red':     dict(hue=None),
     'orange':  dict(hue=52,  light=0.06),
+    'gold':    dict(hue=78,  light=0.10),
     'yellow':  dict(hue=95,  light=0.16, fixed={
         # yellow is bright: use black text on filled yellow surfaces
         'activeButtonFg': '#000000', 'activeButtonFgOver': '#000000',
