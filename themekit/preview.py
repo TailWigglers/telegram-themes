@@ -204,7 +204,7 @@ def android_preview(title, av):
 
 def preview_section(theme, name, vals, avals=None):
     phones = android_preview(theme.prefix + name, avals) if avals else ''
-    return (f'<section><h2>{name}</h2><div class="shots">'
+    return (f'<section id="{name}"><h2>{name}</h2><div class="shots">'
             f'{desktop_preview(vals, theme.preview_chat_bg)}{phones}</div></section>')
 
 STYLE = '''body{background:#262626;font:14px/1.35 "Open Sans",Roboto,system-ui,sans-serif;color:#ddd;margin:24px}

@@ -5,12 +5,14 @@
   python3 build_themes.py set KEY VALUE    change a key in the master, then rebuild all
         (give accent colors in the master's own hue; they rotate per variant)
   python3 build_themes.py --only NAME      build just one variant (no preview)
+  python3 build_themes.py screenshots      previews/<variant>.png from preview.html (add --only NAME for one)
 """
 import sys
 
 from .android import build_android
 from .desktop import build_desktop, master_hue, read_lines, set_key, values
 from .preview import write_preview
+from .screenshots import write_screenshots
 
 
 def build(theme, only=None):
@@ -38,4 +40,7 @@ def run(theme, argv=None):
         set_key(theme, argv[1], argv[2])
         argv = argv[3:]
     only = argv[argv.index('--only') + 1] if '--only' in argv else None
+    if argv[:1] == ['screenshots']:
+        write_screenshots(theme, only)
+        return
     build(theme, only)
