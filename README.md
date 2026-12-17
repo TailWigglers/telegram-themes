@@ -1,4 +1,4 @@
-# Telegram Themes
+# telegram-themes
 
 Families of Telegram themes for **Desktop** (`.tdesktop-theme`) and **Android** (`.attheme`),
 each built from one master theme into several color variants.
