@@ -56,3 +56,7 @@ Things learned the hard way (all in Telegram's source):
 - Android's outgoing-bubble gradient spans the whole chat screen, not each bubble.
 - `chats_pinnedOverlay` is no longer drawn on Android; Desktop has no pinned-chat color at all.
 - Desktop themes can't do gradient bubbles; only Telegram's cloud chat themes can.
+
+## License
+
+[MIT](LICENSE)
